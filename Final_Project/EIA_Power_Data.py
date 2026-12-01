@@ -196,11 +196,13 @@ def rankingData(refined_data):
     #Best State Overall
     overall = refined_data.copy()
     overall["Overall-Score"] = (
-        overall["Best-Plant-Generation"].rank(ascending=False)
-        + overall["Emisions-Intensity"].rank(ascending=True)
-        + overall["Diffrence"].rank(ascending=False)
-        + overall["Electricity-Price (¢/kWh)"].rank(ascending=False)
-    ) / 4
+          overall["Best-Plant-Generation"].rank(ascending=False) * (.10) #weight 
+        + overall['Total-Generation (MWh)'].rank(ascending=False) * (.15) #weight
+        + overall["Diffrence"].rank(ascending=False) * (.10) # weight 
+        + overall["Electricity-Price (¢/kWh)"].rank(ascending=False) * (.25) #weight 
+        + overall["Emisions-Intensity"].rank(ascending=True) * (.35) #weight 
+        + overall["Wasted-Power"].rank(ascending=True) * (.05) #weight 
+    ) / 5
     overall = overall.sort_values("Overall-Score")
     print("----- OVERALL BEST STATE RANKED -----")
     print(overall.head())
